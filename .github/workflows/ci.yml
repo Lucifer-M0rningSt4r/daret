@@ -32,6 +32,7 @@ jobs:
             cp -n /tmp/daret_scaffold/android/gradlew.bat android/gradlew.bat
             mkdir -p android/gradle/wrapper
             cp -rn /tmp/daret_scaffold/android/gradle/wrapper/* android/gradle/wrapper/
+            sed -i 's|gradle-.*-all.zip|gradle-8.7-all.zip|g' android/gradle/wrapper/gradle-wrapper.properties
             cp -rn /tmp/daret_scaffold/android/app/src/main/res/mipmap-* android/app/src/main/res/ || true
             chmod +x android/gradlew
           fi
