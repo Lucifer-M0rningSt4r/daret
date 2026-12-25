@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 500" width="1024" height="500">
+  <rect width="1024" height="500" fill="#176B4D"/>
+  <rect x="32" y="32" width="960" height="436" rx="32" fill="#0F4D37" stroke="#D4A843" stroke-width="3"/>
+  <circle cx="220" cy="250" r="120" fill="none" stroke="#D4A843" stroke-width="20" stroke-dasharray="165 30" stroke-linecap="round"/>
+  <circle cx="220" cy="250" r="72" fill="#F5F5EB"/>
+  <path d="M220 202 L262 250 L220 298 L178 250 Z" fill="#176B4D"/>
+  <circle cx="220" cy="250" r="16" fill="#D4A843"/>
+  <text x="400" y="220" font-family="Cairo, Arial, sans-serif" font-size="76" font-weight="bold" fill="#F5F5EB">دارت • Daret</text>
+  <text x="400" y="290" font-family="Cairo, Arial, sans-serif" font-size="34" fill="#D4A843">دارتك منظمة، فلوسك محسوبة</text>
+</svg>
