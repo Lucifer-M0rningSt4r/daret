@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:daret/app/l10n/app_localizations.dart';
 import '../../features/auth/presentation/auth_screen.dart';
 import '../../features/calendar/presentation/calendar_screen.dart';
 import '../../features/daret/presentation/create_daret_wizard_screen.dart';
