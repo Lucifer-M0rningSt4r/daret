@@ -23,17 +23,34 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Ensure Android Gradle wrapper exists
+      - name: Sync Android Gradle config with installed Flutter SDK
         run: |
-          if [ ! -f android/gradlew ]; then
-            flutter create --platforms android --org ma.daret --project-name daret /tmp/daret_scaffold
-            cp -n /tmp/daret_scaffold/android/gradlew android/gradlew
-            cp -n /tmp/daret_scaffold/android/gradlew.bat android/gradlew.bat
-            mkdir -p android/gradle/wrapper
-            cp -rn /tmp/daret_scaffold/android/gradle/wrapper/* android/gradle/wrapper/
-            cp -rn /tmp/daret_scaffold/android/app/src/main/res/mipmap-* android/app/src/main/res/ || true
-            chmod +x android/gradlew
-          fi
+          flutter create --platforms android --org ma.daret --project-name daret /tmp/daret_scaffold
+          rm -rf android/gradle android/gradlew android/gradlew.bat android/settings.gradle android/settings.gradle.kts android/build.gradle android/build.gradle.kts android/app/build.gradle android/app/build.gradle.kts
+          cp -r /tmp/daret_scaffold/android/gradle android/
+          cp /tmp/daret_scaffold/android/gradlew android/
+          cp /tmp/daret_scaffold/android/gradlew.bat android/
+          cp /tmp/daret_scaffold/android/gradle.properties android/
+          cp /tmp/daret_scaffold/android/settings.gradle* android/
+          cp /tmp/daret_scaffold/android/build.gradle* android/
+          cp /tmp/daret_scaffold/android/app/build.gradle* android/app/
+          cp -rn /tmp/daret_scaffold/android/app/src/main/res/mipmap-* android/app/src/main/res/ || true
+          chmod +x android/gradlew
+          python3 - << 'EOF'
+          import glob, pathlib
+          for path in glob.glob('android/app/build.gradle*'):
+              p = pathlib.Path(path)
+              txt = p.read_text()
+              is_kts = path.endswith('.kts')
+              txt = txt.replace('minSdk = flutter.minSdkVersion', 'minSdk = 23').replace('minSdkVersion flutter.minSdkVersion', 'minSdkVersion 23')
+              if is_kts:
+                  txt = txt.replace('compileOptions {', 'compileOptions {\n        isCoreLibraryDesugaringEnabled = true')
+                  txt += '\ndependencies {\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")\n}\n'
+              else:
+                  txt = txt.replace('compileOptions {', 'compileOptions {\n        coreLibraryDesugaringEnabled true')
+                  txt += '\ndependencies {\n    coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:2.1.4"\n}\n'
+              p.write_text(txt)
+          EOF
 
       - name: Install dependencies
         run: flutter pub get
