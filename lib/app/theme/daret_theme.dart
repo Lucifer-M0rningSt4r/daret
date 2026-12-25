@@ -44,7 +44,7 @@ abstract final class DaretTheme {
           color: AppColors.textPrimaryLight,
         ),
       ),
-      cardTheme: CardThemeData(
+      cardTheme: CardTheme(
         color: AppColors.surfaceLight,
         elevation: 0,
         shape: RoundedRectangleBorder(
@@ -146,7 +146,7 @@ abstract final class DaretTheme {
           color: AppColors.textPrimaryDark,
         ),
       ),
-      cardTheme: CardThemeData(
+      cardTheme: CardTheme(
         color: AppColors.surfaceDark,
         elevation: 0,
         shape: RoundedRectangleBorder(

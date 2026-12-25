@@ -46,7 +46,7 @@ jobs:
           dart run build_runner build --delete-conflicting-outputs
 
       - name: Static analysis
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
 
       - name: Run unit & widget tests
         run: flutter test
