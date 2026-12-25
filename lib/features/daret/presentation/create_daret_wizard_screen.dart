@@ -112,7 +112,7 @@ class _CreateDaretWizardScreenState
     try {
       final now = DateTime.now().toUtc();
       final hex =
-          '#${_selectedColor.value.toRadixString(16).substring(2).toUpperCase()}';
+          '#${_selectedColor.toARGB32().toRadixString(16).substring(2).toUpperCase()}';
       final group = DaretGroup(
         id: _draftGroupId,
         organizerId: auth?.userId ?? 'guest-local',
@@ -320,7 +320,7 @@ class _CreateDaretWizardScreenState
                 ],
                 const SizedBox(height: 16),
                 Card(
-                  color: AppColors.primary.withOpacity(0.08),
+                  color: AppColors.primary.withValues(alpha: 0.08),
                   child: Padding(
                     padding: const EdgeInsets.all(14),
                     child: Column(

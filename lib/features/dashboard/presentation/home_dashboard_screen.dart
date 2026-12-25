@@ -56,7 +56,7 @@ class HomeDashboardScreen extends ConsumerWidget {
             ),
           if (pendingSync > 0)
             _StatusBanner(
-              color: AppColors.info.withOpacity(0.12),
+              color: AppColors.info.withValues(alpha: 0.12),
               textColor: AppColors.info,
               icon: Icons.cloud_upload_outlined,
               message: l10n.pendingSyncCount(pendingSync),
@@ -333,7 +333,7 @@ class _DaretSummaryCard extends StatelessWidget {
                 width: 48,
                 height: 48,
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.14),
+                  color: color.withValues(alpha: 0.14),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(Icons.savings_rounded, color: color),
@@ -387,7 +387,7 @@ class _EmptyDashboard extends StatelessWidget {
               width: 96,
               height: 96,
               decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.1),
+                color: AppColors.primary.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
               child: const Icon(

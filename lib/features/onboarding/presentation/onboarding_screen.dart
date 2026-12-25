@@ -162,7 +162,7 @@ class _OnboardingSlide extends StatelessWidget {
           width: 132,
           height: 132,
           decoration: BoxDecoration(
-            color: accentColor.withOpacity(0.12),
+            color: accentColor.withValues(alpha: 0.12),
             shape: BoxShape.circle,
           ),
           child: Icon(icon, size: 64, color: accentColor),
