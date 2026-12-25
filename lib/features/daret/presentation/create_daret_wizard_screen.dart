@@ -31,7 +31,7 @@ class _CreateDaretWizardScreenState
   // Step 1
   final _nameCtrl = TextEditingController();
   final _descCtrl = TextEditingController();
-  String _currency = 'MAD';
+  final String _currency = 'MAD';
   Color _selectedColor = AppColors.primary;
   DateTime _startDate = DateTime.now();
 
@@ -40,8 +40,8 @@ class _CreateDaretWizardScreenState
   final _amountCtrl = TextEditingController(text: '1000');
   PaymentFrequency _frequency = PaymentFrequency.monthly;
   int _customDays = 10;
-  int _deadlineDay = 5;
-  int _graceDays = 3;
+  final int _deadlineDay = 5;
+  final int _graceDays = 3;
 
   // Step 3 & 4
   final List<DaretParticipant> _participants = [];
@@ -112,7 +112,7 @@ class _CreateDaretWizardScreenState
     try {
       final now = DateTime.now().toUtc();
       final hex =
-          '#${_selectedColor.toARGB32().toRadixString(16).substring(2).toUpperCase()}';
+          '#${_selectedColor.value.toRadixString(16).substring(2).toUpperCase()}';
       final group = DaretGroup(
         id: _draftGroupId,
         organizerId: auth?.userId ?? 'guest-local',
@@ -320,7 +320,7 @@ class _CreateDaretWizardScreenState
                 ],
                 const SizedBox(height: 16),
                 Card(
-                  color: AppColors.primary.withValues(alpha: 0.08),
+                  color: AppColors.primary.withOpacity(0.08),
                   child: Padding(
                     padding: const EdgeInsets.all(14),
                     child: Column(

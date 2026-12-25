@@ -44,7 +44,7 @@ abstract final class DaretTheme {
           color: AppColors.textPrimaryLight,
         ),
       ),
-      cardTheme: CardThemeData(
+      cardTheme: CardTheme(
         color: AppColors.surfaceLight,
         elevation: 0,
         shape: RoundedRectangleBorder(
@@ -94,7 +94,7 @@ abstract final class DaretTheme {
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: AppColors.surfaceLight,
-        indicatorColor: AppColors.primary.withValues(alpha: 0.14),
+        indicatorColor: AppColors.primary.withOpacity(0.14),
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         iconTheme: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
@@ -146,7 +146,7 @@ abstract final class DaretTheme {
           color: AppColors.textPrimaryDark,
         ),
       ),
-      cardTheme: CardThemeData(
+      cardTheme: CardTheme(
         color: AppColors.surfaceDark,
         elevation: 0,
         shape: RoundedRectangleBorder(
@@ -183,7 +183,7 @@ abstract final class DaretTheme {
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: AppColors.surfaceDark,
-        indicatorColor: AppColors.primaryDarkMode.withValues(alpha: 0.2),
+        indicatorColor: AppColors.primaryDarkMode.withOpacity(0.2),
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
       ),
       dividerTheme: const DividerThemeData(color: AppColors.borderDark, thickness: 1),

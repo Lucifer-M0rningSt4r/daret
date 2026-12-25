@@ -3,7 +3,7 @@ import 'package:csv/csv.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:share_plus/share_plus.dart';
-import '../../daret/data/daret_repository.dart';
+import '../../features/daret/data/daret_repository.dart';
 import '../utils/currency_formatter.dart';
 
 /// Generates PDF and CSV reports for Daret Premium users.
